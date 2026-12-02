@@ -572,7 +572,7 @@ gtag("config", "G-CK0WQYM1DF");
 <body>
 
 <div class="top-back">
-  <a class="back-link" href="/">← Back to TapTap Music Player</a>
+  <a class="back-link" href="/app">← Back to TapTap Music Player</a>
 </div>
 
 <section class="hero">
@@ -804,8 +804,11 @@ gtag("config", "G-CK0WQYM1DF");
 </div>
 
 <div class="footer-links">
-  <a href="contact.html">Contact</a>
-  <a href="/privacypolicy.html">Privacy Policy</a>
+  <a href="/app/contact.html">Contact</a>
+  <a href="/app/terms_and_conditions.html" class="tracked-link" data-event-name="terms_and_conditions_click" data-category="footer_navigation" data-label="Terms and Conditions">
+    Terms and Conditions
+  </a>
+  <a href="/app/privacypolicy.html">Privacy Policy</a>
 </div>
 
 <p style="margin-top:15px;">© ITProd – TapTap Music Player</p>
