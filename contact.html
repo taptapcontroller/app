@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact – TapTap Music Player</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0a5fdc, #3CADE0);
+  color: white;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.top-back {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 0;
+}
+
+.back-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  opacity: 0.85;
+}
+
+.back-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.hero {
+  text-align: center;
+  padding: 50px 20px 35px;
+}
+
+.logo {
+  width: 220px;
+  border-radius: 35px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  margin-bottom: 28px;
+  transition: 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  opacity: 0.9;
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.section {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px 20px 60px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 35px;
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1rem;
+  outline: none;
+  color: #10203f;
+  background: rgba(255,255,255,0.95);
+}
+
+/* RICH TEXT EDITOR */
+.editor-wrap {
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.22);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  background: rgba(10,95,220,0.1);
+  border-bottom: 1px solid rgba(16,32,63,0.12);
+  scrollbar-width: thin;
+}
+
+.toolbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.toolbar::-webkit-scrollbar-thumb {
+  background: rgba(16,32,63,0.35);
+  border-radius: 999px;
+}
+
+.tool-btn,
+.color-label {
+  border: none;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 11px;
+  border-radius: 13px;
+  cursor: pointer;
+  background: white;
+  color: #10203f;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.tool-btn:hover,
+.color-label:hover {
+  transform: translateY(-2px);
+  background: #47CF73;
+  color: white;
+}
+
+.tool-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
+}
+
+.color-label {
+  gap: 8px;
+}
+
+.color-label input {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.clear-btn {
+  background: rgba(255,60,60,0.95);
+  color: white;
+  font-size: 1.3rem;
+}
+
+.clear-btn:hover {
+  background: #ff1f1f;
+}
+
+.editor {
+  min-height: 280px;
+  max-height: 650px;
+  overflow-y: auto;
+  padding: 20px;
+  outline: none;
+  color: #10203f;
+  background: white;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.editor ul,
+.editor ol {
+  margin-left: 28px;
+  padding-left: 20px;
+}
+
+.editor li {
+  margin: 6px 0;
+}
+
+.editor:empty:before {
+  content: attr(data-placeholder);
+  color: rgba(16,32,63,0.45);
+}
+
+.editor img,
+.editor video {
+  max-width: 100%;
+  border-radius: 16px;
+  margin: 12px 0;
+  display: block;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+.editor audio {
+  width: 100%;
+  margin: 12px 0;
+}
+
+.editor-note {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 9px;
+}
+
+/* POPUPS */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.popup-overlay.active {
+  display: flex;
+}
+
+.popup-box {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  color: #10203f;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+}
+
+.popup-box h2 {
+  margin-bottom: 12px;
+  font-size: 1.45rem;
+}
+
+.popup-box p {
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.popup-box label {
+  color: #10203f;
+  margin-top: 12px;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.popup-actions button {
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-weight: 800;
+}
+
+.popup-cancel {
+  background: #e9eef8;
+  color: #10203f;
+}
+
+.popup-insert {
+  background: #47CF73;
+  color: white;
+}
+
+.popup-danger {
+  background: #ff3c3c;
+  color: white;
+}
+
+/* MODERN UPLOAD SECTION */
+.upload-box {
+  position: relative;
+  border: 2px dashed rgba(255,255,255,0.45);
+  background: rgba(255,255,255,0.12);
+  border-radius: 22px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: 0.25s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.upload-box:hover,
+.upload-box.dragover {
+  background: rgba(255,255,255,0.2);
+  border-color: #47CF73;
+  transform: translateY(-2px);
+}
+
+.upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.upload-subtitle {
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.file-note {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 10px;
+}
+
+.file-list {
+  margin-top: 14px;
+  display: none;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.file-list.active {
+  display: flex;
+}
+
+.file-item {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  background: #47CF73;
+  color: white;
+  padding: 18px 36px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 1.15rem;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  transition: 0.25s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+footer {
+  text-align: center;
+  padding: 60px 0;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #0a5fdc, #021a5c);
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+
+/* HORIZONTALLY SCROLLABLE SOCIAL ICONS */
+.socials {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  padding: 14px 28px 24px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: flex-start;
+  align-items: center;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.socials::before,
+.socials::after {
+  content: "";
+  flex: 0 0 10px;
+}
+
+.socials::-webkit-scrollbar {
+  height: 8px;
+}
+
+.socials::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  margin: 0 24px;
+}
+
+.socials::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.42);
+  border-radius: 999px;
+}
+
+.socials a {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  scroll-snap-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: 0.25s;
+  overflow: hidden;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.socials a:hover {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.08);
+}
+
+.socials img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.footer-links {
+  margin-top: 10px;
+  padding: 0 20px;
+}
+
+.footer-links a {
+  color: white;
+  margin: 0 12px;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+@media (min-width: 900px) {
+  .socials {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 160px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .card {
+    padding: 25px;
+  }
+
+  .tool-btn,
+  .color-label {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+  }
+
+  .upload-box {
+    padding: 24px 16px;
+  }
+
+  .file-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .popup-actions {
+    flex-direction: column;
+  }
+
+  .socials {
+    gap: 26px;
+    padding-left: 24px;
+    padding-right: 24px;
+    justify-content: flex-start;
+  }
+
+  .socials a {
+    width: 54px;
+    height: 54px;
+  }
+}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CK0WQYM1DF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-CK0WQYM1DF");
+</script>
+
+</head>
+
+<body>
+
+<div class="top-back">
+  <a class="back-link" href="/">← Back to TapTap Music Player</a>
+</div>
+
+<section class="hero">
+  <img class="logo" src="https://play-lh.googleusercontent.com/1TO53OEq3vDyIDnZgkrvsseC52YrZWo2XXfnqVFxD8yUh0d1HjAA8kUf8FS-iNljsIvM" alt="TapTap Music Player logo">
+
+  <h1>Contact TapTap Music</h1>
+  <p class="subtitle">
+    Questions, feedback, support requests, bug reports, screenshots, or ideas? Send us a detailed message with files if needed.
+  </p>
+</section>
+
+<section class="section">
+  <div class="card">
+
+    <form id="contactForm" action="contact.php" method="POST" enctype="multipart/form-data">
+
+      <div class="form-group">
+        <label for="name">Your name</label>
+        <input id="name" type="text" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your email</label>
+        <input id="email" type="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" name="subject" required>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+
+        <div class="editor-wrap">
+          <div class="toolbar" aria-label="Message formatting toolbar">
+
+            <button class="tool-btn" type="button" data-command="bold" title="Bold">
+              <svg viewBox="0 0 24 24"><path d="M15.25,11.8h0A3.68,3.68,0,0,0,17,9a3.93,3.93,0,0,0-3.86-4H6.65V19h7a3.74,3.74,0,0,0,3.7-3.78V15.1A3.64,3.64,0,0,0,15.25,11.8ZM8.65,7h4.2a2.09,2.09,0,0,1,2,1.3,2.09,2.09,0,0,1-1.37,2.61,2.23,2.23,0,0,1-.63.09H8.65Zm4.6,10H8.65V13h4.6a2.09,2.09,0,0,1,2,1.3,2.09,2.09,0,0,1-1.37,2.61A2.23,2.23,0,0,1,13.25,17Z"></path></svg>
+            </button>
+
+            <button class="tool-btn" type="button" data-command="italic" title="Italic">
+              <svg viewBox="0 0 24 24"><path d="M11.76,9h2l-2.2,10h-2Zm1.68-4a1,1,0,1,0,1,1,1,1,0,0,0-1-1Z"></path></svg>
+            </button>
+
+            <button class="tool-btn" type="button" data-command="underline" title="Underline">
+              <svg viewBox="0 0 24 24"><path d="M19,20v2H5V20Zm-3-6.785a4,4,0,0,1-5.74,3.4A3.75,3.75,0,0,1,8,13.085V5.005H6v8.21a6,6,0,0,0,8,5.44,5.851,5.851,0,0,0,4-5.65v-8H16ZM16,5v0h2V5ZM8,5H6v0H8Z"></path></svg>
+            </button>
+
+            <button class="tool-btn" type="button" data-command="insertUnorderedList" title="Bullet points">
+              <svg viewBox="0 0 24 24"><path d="M4,10.5c-0.8,0-1.5,0.7-1.5,1.5s0.7,1.5,1.5,1.5s1.5-0.7,1.5-1.5S4.8,10.5,4,10.5z M4,5.5C3.2,5.5,2.5,6.2,2.5,7 S3.2,8.5,4,8.5S5.5,7.8,5.5,7S4.8,5.5,4,5.5z M4,15.5c-0.8,0-1.5,0.7-1.5,1.5s0.7,1.5,1.5,1.5s1.5-0.7,1.5-1.5S4.8,15.5,4,15.5z M7.5,6v2h14V6H7.5z M7.5,18h14v-2h-14V18z M7.5,13h14v-2h-14V13z"></path></svg>
+            </button>
+
+            <button class="tool-btn" type="button" data-command="insertOrderedList" title="Numbered points">
+              <svg viewBox="0 0 24 24"><path d="M2.5,16h2v.5h-1v1h1V18h-2v1h3V15h-3Zm1-7h1V5h-2V6h1Zm-1,2H4.3L2.5,13.1V14h3V13H3.7l1.8-2.1V10h-3Zm5-5V8h14V6Zm0,12h14V16H7.5Zm0-5h14V11H7.5Z"></path></svg>
+            </button>
+
+            <button class="tool-btn indent-btn" type="button" data-indent-action="outdent" title="Decrease indent">
+              <svg viewBox="0 0 24 24"><path d="M3,12l3,3V9L3,12z M3,19h18v-2H3V19z M3,7h18V5H3V7z M9,11h12V9H9V11z M9,15h12v-2H9V15z"></path></svg>
+            </button>
+
+            <button class="tool-btn indent-btn" type="button" data-indent-action="indent" title="Increase indent">
+              <svg viewBox="0 0 24 24"><path d="M3,9v6l3-3L3,9z M3,19h18v-2H3V19z M3,7h18V5H3V7z M9,11h12V9H9V11z M9,15h12v-2H9V15z"></path></svg>
+            </button>
+
+            <label class="color-label" title="Text colour">
+              <svg viewBox="0 0 24 24"><path d="M5,21h14v-2H5v2z M12,3l5.5,14h-2.25l-1.1-3H9.85l-1.1,3H6.5L12,3z M10.55,12h2.9L12,8.05L10.55,12z"></path></svg>
+              <input id="textColor" type="color" value="#10203f" aria-label="Text colour">
+            </label>
+
+            <label class="color-label" title="Highlight colour">
+              <svg viewBox="0 0 24 24"><path d="M15.2,13.494s-3.6,3.9-3.6,6.3a3.65,3.65,0,0,0,7.3.1v-.1C18.9,17.394,15.2,13.494,15.2,13.494Zm-1.47-1.357.669-.724L12.1,5h-2l-5,14h2l1.43-4h2.943A24.426,24.426,0,0,1,13.726,12.137ZM11.1,7.8l1.86,5.2H9.244Z"></path></svg>
+              <input id="highlightColor" type="color" value="#fff176" aria-label="Highlight colour">
+            </label>
+
+            <button class="tool-btn" type="button" id="insertLinkButton" title="Insert link">
+              <svg viewBox="0 0 24 24"><path d="M9.91752,12.24082l7.74791-5.39017,1.17942,1.29591-6.094,7.20747L9.91752,12.24082M7.58741,12.652l4.53533,4.98327a.93412.93412,0,0,0,1.39531-.0909L20.96943,8.7314A.90827.90827,0,0,0,20.99075,7.533l-2.513-2.76116a.90827.90827,0,0,0-1.19509-.09132L7.809,11.27135A.93412.93412,0,0,0,7.58741,12.652ZM2.7939,18.52772,8.41126,19.5l1.47913-1.34617-3.02889-3.328Z"></path></svg>
+            </button>
+
+            <button class="tool-btn" type="button" id="insertMediaButton" title="Insert image, video, audio, or file into message">
+              <svg viewBox="0 0 24 24"><path d="M14.2,11l3.8,5H6l3-3.9l2.1,2.7L14,11H14.2z M8.5,11c0.8,0,1.5-0.7,1.5-1.5S9.3,8,8.5,8S7,8.7,7,9.5C7,10.3,7.7,11,8.5,11z M22,6v12c0,1.1-0.9,2-2,2H4c-1.1,0-2-0.9-2-2V6c0-1.1,0.9-2,2-2h16C21.1,4,22,4.9,22,6z M20,8.8V6H4v12h16V8.8z"></path></svg>
+            </button>
+
+            <button class="tool-btn clear-btn" type="button" id="clearEditorButton" title="Clear everything">×</button>
+          </div>
+
+          <div
+            id="editor"
+            class="editor"
+            contenteditable="true"
+            data-placeholder="Write your message here. Paste screenshots, add text above or below images, insert links, and format your message."
+          ></div>
+        </div>
+
+        <input id="message" type="hidden" name="message" required>
+
+        <input
+  id="inlineMediaInput"
+  type="file"
+  name="inline_media[]"
+  multiple
+  hidden
+  accept="image/*,video/*,audio/*,.pdf,.txt,.doc,.docx,.rtf,.csv,.xls,.xlsx,.zip,.rar,.7z,.log"
+>
+
+        <p class="editor-note">
+          Tip: paste screenshots directly into the message box, then type notes above or below them.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="attachments">Extra attachments</label>
+
+        <div class="upload-box" id="uploadBox">
+          <div class="upload-title">Choose files or drag them here</div>
+          <div class="upload-subtitle">Upload multiple screenshots, documents, audio, video, ZIP files, logs, or reports.</div>
+
+          <input
+            id="attachments"
+            type="file"
+            name="attachments[]"
+            multiple
+            accept=".jpg,.jpeg,.png,.gif,.webp,.svg,.pdf,.doc,.docx,.txt,.rtf,.csv,.xls,.xlsx,.mp3,.wav,.m4a,.aac,.ogg,.mp4,.mov,.webm,.avi,.mkv,.zip,.rar,.7z,.log"
+          >
+        </div>
+
+        <p class="file-note">
+          Optional. You can select multiple files. Recommended max: 10MB per file.
+        </p>
+
+        <div class="file-list" id="fileList"></div>
+      </div>
+
+      <button class="submit-btn" type="submit">Send Message</button>
+
+    </form>
+
+  </div>
+</section>
+
+<div class="popup-overlay" id="linkPopupOverlay">
+  <div class="popup-box">
+    <h2>Insert link</h2>
+
+    <label for="linkDisplayText">Display text</label>
+    <input id="linkDisplayText" type="text" placeholder="Example: TapTap support page">
+
+    <label for="linkUrl">URL</label>
+    <input id="linkUrl" type="url" placeholder="https://example.com">
+
+    <div class="popup-actions">
+      <button class="popup-cancel" type="button" id="cancelLinkButton">Cancel</button>
+      <button class="popup-insert" type="button" id="confirmLinkButton">Insert link</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="clearPopupOverlay">
+  <div class="popup-box">
+    <h2>Clear message?</h2>
+    <p>This will remove all text, formatting, images, videos, audio, and inserted content from the message box.</p>
+
+    <div class="popup-actions">
+      <button class="popup-cancel" type="button" id="cancelClearButton">Cancel</button>
+      <button class="popup-danger" type="button" id="confirmClearButton">Clear everything</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+
+<div class="socials">
+<a
+  href="mailto:taptapmusic21@gmail.com"
+  class="tracked-link"
+  data-event-name="gmail_click"
+  data-category="social_media"
+  data-label="Gmail"
+  aria-label="Email TapTap Music"
+>
+  <img src="https://static.vecteezy.com/system/resources/previews/016/716/465/non_2x/gmail-icon-free-png.png" alt="Email">
+</a>
+
+<a
+  href="https://api.whatsapp.com/send/?phone=%2B447510528860&text&type=phone_number&app_absent=0"
+  class="tracked-link"
+  data-event-name="whatsapp_click"
+  data-category="social_media"
+  data-label="WhatsApp"
+  aria-label="TapTap Music on WhatsApp"
+>
+  <img src="https://img.freepik.com/premium-vector/whatsapp-circle-icon_1150179-133.jpg" alt="WhatsApp">
+</a>
+
+<a
+  href="tel:+447510528860"
+  class="tracked-link"
+  data-event-name="phone_click"
+  data-category="social_media"
+  data-label="Phone"
+  aria-label="Call TapTap Music"
+>
+  <img src="https://icon2.cleanpng.com/20180624/yo/kisspng-door-z-business-apartment-service-contract-5b30304e7ff6e6.3479706615298847505242.jpg" alt="Phone">
+</a>
+
+  <a href="https://www.youtube.com/@TaptapMusic_Player" target="_blank" aria-label="TapTap Music on YouTube">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/3840px-YouTube_social_red_circle_%282024%29.svg.png" alt="YouTube">
+  </a>
+
+  <a href="https://x.com/taptap_music" target="_blank" aria-label="TapTap Music on X">
+    <img src="https://img.magnific.com/premium-psd/black-brand-new-twitter-x-logo-icon-round_1129635-4.jpg" alt="X">
+  </a>
+
+  <a href="https://www.instagram.com/taptapmusic_player/" target="_blank" aria-label="TapTap Music on Instagram">
+    <img src="https://img.magnific.com/free-vector/instagram-logo_1199-122.jpg" alt="Instagram">
+  </a>
+
+  <a href="https://www.tiktok.com/@taptapmusic21" target="_blank" aria-label="TapTap Music on TikTok">
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/020/964/382/small_2x/tiktok-circle-icon-for-web-design-free-png.png" alt="TikTok">
+  </a>
+
+  <a href="https://www.facebook.com/people/Taptap-Music-Player/61589276960036/" target="_blank" aria-label="TapTap Music on Facebook">
+    <img src="https://img.freepik.com/premium-photo/facebook-logo_1080029-107.jpg" alt="Facebook">
+  </a>
+
+  <a href="https://www.reddit.com/user/Maleficent-Safe1343/" target="_blank" aria-label="TapTap Music on Reddit">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS85xQU0bIXlL7sXA4jEJxFvRv64cmt97MbWw&s" alt="Reddit">
+  </a>
+</div>
+
+<div class="footer-links">
+  <a href="contact.html">Contact</a>
+  <a href="/privacypolicy.html">Privacy Policy</a>
+</div>
+
+<p style="margin-top:15px;">© ITProd – TapTap Music Player</p>
+
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var contactForm = document.getElementById("contactForm");
+  var editor = document.getElementById("editor");
+  var messageInput = document.getElementById("message");
+
+  var uploadBox = document.getElementById("uploadBox");
+  var fileInput = document.getElementById("attachments");
+  var fileList = document.getElementById("fileList");
+
+  var inlineMediaInput = document.getElementById("inlineMediaInput");
+  var insertMediaButton = document.getElementById("insertMediaButton");
+  var insertLinkButton = document.getElementById("insertLinkButton");
+  var clearEditorButton = document.getElementById("clearEditorButton");
+
+  var textColor = document.getElementById("textColor");
+  var highlightColor = document.getElementById("highlightColor");
+
+  var linkPopupOverlay = document.getElementById("linkPopupOverlay");
+  var linkDisplayText = document.getElementById("linkDisplayText");
+  var linkUrl = document.getElementById("linkUrl");
+  var cancelLinkButton = document.getElementById("cancelLinkButton");
+  var confirmLinkButton = document.getElementById("confirmLinkButton");
+
+  var clearPopupOverlay = document.getElementById("clearPopupOverlay");
+  var cancelClearButton = document.getElementById("cancelClearButton");
+  var confirmClearButton = document.getElementById("confirmClearButton");
+
+  var savedRange = null;
+  var inlineMediaTransfer = new DataTransfer();
+
+  function focusEditor() {
+    editor.focus();
+  }
+
+  function saveSelection() {
+    var selection = window.getSelection();
+
+    if (selection.rangeCount > 0 && editor.contains(selection.anchorNode)) {
+      savedRange = selection.getRangeAt(0);
+    }
+  }
+
+  function restoreSelection() {
+    if (!savedRange) {
+      return;
+    }
+
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(savedRange);
+  }
+
+  function updateMessageInput() {
+    var clonedEditor = editor.cloneNode(true);
+
+    clonedEditor.querySelectorAll("img, video, audio").forEach(function (media) {
+      var fileName = media.getAttribute("data-file-name") || media.getAttribute("alt") || "inline media";
+      var replacement = document.createElement("p");
+      replacement.textContent = "[Inline media attached: " + fileName + "]";
+      media.replaceWith(replacement);
+    });
+
+    messageInput.value = clonedEditor.innerHTML.trim();
+  }
+
+  function runCommand(command, value) {
+    focusEditor();
+    restoreSelection();
+    document.execCommand(command, false, value || null);
+    updateMessageInput();
+    saveSelection();
+  }
+
+  function addInlineFileToUpload(file) {
+    inlineMediaTransfer.items.add(file);
+    inlineMediaInput.files = inlineMediaTransfer.files;
+  }
+
+  function getCurrentListItem() {
+    var selection = window.getSelection();
+
+    if (!selection.rangeCount) {
+      return null;
+    }
+
+    var node = selection.anchorNode;
+
+    if (node && node.nodeType === Node.TEXT_NODE) {
+      node = node.parentNode;
+    }
+
+    while (node && node !== editor) {
+      if (node.nodeName === "LI") {
+        return node;
+      }
+
+      node = node.parentNode;
+    }
+
+    return null;
+  }
+
+  function indentListItem(listItem) {
+    var previousItem = listItem.previousElementSibling;
+
+    if (!previousItem || previousItem.nodeName !== "LI") {
+      document.execCommand("indent", false, null);
+      return;
+    }
+
+    var parentList = listItem.parentNode;
+    var nestedList = previousItem.querySelector(":scope > " + parentList.nodeName.toLowerCase());
+
+    if (!nestedList) {
+      nestedList = document.createElement(parentList.nodeName.toLowerCase());
+      previousItem.appendChild(nestedList);
+    }
+
+    nestedList.appendChild(listItem);
+  }
+
+  function outdentListItem(listItem) {
+    var parentList = listItem.parentNode;
+    var parentListItem = parentList.parentNode;
+
+    if (!parentListItem || parentListItem.nodeName !== "LI") {
+      document.execCommand("outdent", false, null);
+      return;
+    }
+
+    parentListItem.parentNode.insertBefore(listItem, parentListItem.nextSibling);
+
+    if (parentList.children.length === 0) {
+      parentList.remove();
+    }
+  }
+
+  function handleIndentAction(action) {
+    focusEditor();
+    restoreSelection();
+
+    var listItem = getCurrentListItem();
+
+    if (listItem) {
+      if (action === "indent") {
+        indentListItem(listItem);
+      } else {
+        outdentListItem(listItem);
+      }
+    } else {
+      document.execCommand(action, false, null);
+    }
+
+    updateMessageInput();
+    saveSelection();
+  }
+
+  document.querySelectorAll("[data-command]").forEach(function (button) {
+    button.addEventListener("mousedown", function (event) {
+      event.preventDefault();
+    });
+
+    button.addEventListener("click", function () {
+      runCommand(button.getAttribute("data-command"));
+    });
+  });
+
+  document.querySelectorAll("[data-indent-action]").forEach(function (button) {
+    button.addEventListener("mousedown", function (event) {
+      event.preventDefault();
+    });
+
+    button.addEventListener("click", function () {
+      handleIndentAction(button.getAttribute("data-indent-action"));
+    });
+  });
+
+  editor.addEventListener("keyup", saveSelection);
+  editor.addEventListener("mouseup", saveSelection);
+  editor.addEventListener("input", updateMessageInput);
+
+  textColor.addEventListener("input", function () {
+    runCommand("foreColor", textColor.value);
+  });
+
+  highlightColor.addEventListener("input", function () {
+    runCommand("backColor", highlightColor.value);
+  });
+
+  insertLinkButton.addEventListener("click", function () {
+    saveSelection();
+    linkDisplayText.value = "";
+    linkUrl.value = "";
+    linkPopupOverlay.classList.add("active");
+    linkDisplayText.focus();
+  });
+
+  cancelLinkButton.addEventListener("click", function () {
+    linkPopupOverlay.classList.remove("active");
+  });
+
+  linkPopupOverlay.addEventListener("click", function (event) {
+    if (event.target === linkPopupOverlay) {
+      linkPopupOverlay.classList.remove("active");
+    }
+  });
+
+  confirmLinkButton.addEventListener("click", function () {
+    var displayText = linkDisplayText.value.trim();
+    var url = linkUrl.value.trim();
+
+    if (!url) {
+      linkUrl.focus();
+      return;
+    }
+
+    if (!displayText) {
+      displayText = url;
+    }
+
+    if (!url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("mailto:")) {
+      url = "https://" + url;
+    }
+
+    linkPopupOverlay.classList.remove("active");
+
+    focusEditor();
+    restoreSelection();
+
+    document.execCommand(
+      "insertHTML",
+      false,
+      '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(displayText) + '</a>'
+    );
+
+    updateMessageInput();
+  });
+
+  clearEditorButton.addEventListener("click", function () {
+    clearPopupOverlay.classList.add("active");
+  });
+
+  cancelClearButton.addEventListener("click", function () {
+    clearPopupOverlay.classList.remove("active");
+  });
+
+  clearPopupOverlay.addEventListener("click", function (event) {
+    if (event.target === clearPopupOverlay) {
+      clearPopupOverlay.classList.remove("active");
+    }
+  });
+
+  confirmClearButton.addEventListener("click", function () {
+    editor.innerHTML = "";
+    messageInput.value = "";
+    savedRange = null;
+    inlineMediaTransfer = new DataTransfer();
+    inlineMediaInput.files = inlineMediaTransfer.files;
+    clearPopupOverlay.classList.remove("active");
+    focusEditor();
+  });
+
+  insertMediaButton.addEventListener("click", function () {
+    inlineMediaInput.click();
+  });
+
+  inlineMediaInput.addEventListener("change", function () {
+    var selectedFiles = Array.from(inlineMediaInput.files);
+
+    selectedFiles.forEach(function (file) {
+      addInlineFileToUpload(file);
+      insertFileIntoEditor(file);
+    });
+  });
+
+  editor.addEventListener("paste", function (event) {
+    var items = event.clipboardData && event.clipboardData.items;
+
+    if (!items) {
+      return;
+    }
+
+    Array.from(items).forEach(function (item) {
+      if (item.kind === "file") {
+        var file = item.getAsFile();
+
+        if (file && file.type.startsWith("image/")) {
+          event.preventDefault();
+          addInlineFileToUpload(file);
+          insertImageFile(file);
+        }
+      }
+    });
+  });
+
+  function insertFileIntoEditor(file) {
+    if (file.type.startsWith("image/")) {
+      insertImageFile(file);
+    } else if (file.type.startsWith("video/")) {
+      insertVideoFile(file);
+    } else if (file.type.startsWith("audio/")) {
+      insertAudioFile(file);
+    } else {
+      insertFileLabel(file);
+    }
+  }
+
+  function insertImageFile(file) {
+    var previewUrl = URL.createObjectURL(file);
+
+    focusEditor();
+    restoreSelection();
+
+    document.execCommand(
+      "insertHTML",
+      false,
+      '<p><img src="' + previewUrl + '" alt="' + escapeHtml(file.name) + '" data-file-name="' + escapeHtml(file.name) + '"></p><p><em>Inline image attached: ' + escapeHtml(file.name) + '</em></p><p><br></p>'
+    );
+
+    updateMessageInput();
+  }
+
+  function insertVideoFile(file) {
+    var previewUrl = URL.createObjectURL(file);
+
+    focusEditor();
+    restoreSelection();
+
+    document.execCommand(
+      "insertHTML",
+      false,
+      '<p><video controls src="' + previewUrl + '" data-file-name="' + escapeHtml(file.name) + '"></video></p><p><em>Inline video attached: ' + escapeHtml(file.name) + '</em></p><p><br></p>'
+    );
+
+    updateMessageInput();
+  }
+
+  function insertAudioFile(file) {
+    var previewUrl = URL.createObjectURL(file);
+
+    focusEditor();
+    restoreSelection();
+
+    document.execCommand(
+      "insertHTML",
+      false,
+      '<p><audio controls src="' + previewUrl + '" data-file-name="' + escapeHtml(file.name) + '"></audio></p><p><em>Inline audio attached: ' + escapeHtml(file.name) + '</em></p><p><br></p>'
+    );
+
+    updateMessageInput();
+  }
+
+  function insertFileLabel(file) {
+    focusEditor();
+    restoreSelection();
+
+    document.execCommand(
+      "insertHTML",
+      false,
+      '<p><strong>Included file:</strong> ' + escapeHtml(file.name) + '</p><p><br></p>'
+    );
+
+    updateMessageInput();
+  }
+
+  function escapeHtml(text) {
+    var div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  contactForm.addEventListener("submit", function (event) {
+    updateMessageInput();
+
+    if (!messageInput.value || messageInput.value === "<br>") {
+      event.preventDefault();
+      focusEditor();
+    }
+  });
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024) {
+      return bytes + " B";
+    }
+
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function updateFileList() {
+    fileList.innerHTML = "";
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+      fileList.classList.remove("active");
+      return;
+    }
+
+    fileList.classList.add("active");
+
+    Array.from(fileInput.files).forEach(function (file) {
+      var item = document.createElement("div");
+      item.className = "file-item";
+
+      var name = document.createElement("span");
+      name.className = "file-name";
+      name.textContent = file.name;
+
+      var size = document.createElement("span");
+      size.className = "file-size";
+      size.textContent = formatFileSize(file.size);
+
+      item.appendChild(name);
+      item.appendChild(size);
+      fileList.appendChild(item);
+    });
+  }
+
+  fileInput.addEventListener("change", updateFileList);
+
+  uploadBox.addEventListener("dragover", function (event) {
+    event.preventDefault();
+    uploadBox.classList.add("dragover");
+  });
+
+  uploadBox.addEventListener("dragleave", function () {
+    uploadBox.classList.remove("dragover");
+  });
+
+  uploadBox.addEventListener("drop", function () {
+    uploadBox.classList.remove("dragover");
+  });
+});
+</script>
+
+</body>
+</html>
