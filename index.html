@@ -1,17 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TapTap Music Player Controller – ITProd</title>
+<title>TapTap Audio Lockscreen Controller – ITProd</title>
+
+<meta name="description" content="Control audio from your Android lock screen using your side key, volume buttons and quick playback controls. TapTap Audio Lockscreen Controller makes everyday audio control faster and easier.">
+
+<meta name="theme-color" content="#0a5fdc">
+
+<link rel="canonical" href="https://taptapcontroller.github.io/app/">
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 
+<meta property="og:title" content="TapTap Audio Lockscreen Controller">
+<meta property="og:description" content="Control your audio from the lock screen using your side key and volume buttons.">
+<meta property="og:image" content="https://taptapcontroller.github.io/app/weblogoapp.png">
+<meta property="og:url" content="https://taptapcontroller.github.io/app/">
+<meta property="og:type" content="website">
+
 <style>
+
 * {
   margin: 0;
   padding: 0;
@@ -25,6 +40,10 @@ body {
   line-height: 1.6;
 }
 
+/* =========================================================
+   HERO SECTION
+========================================================== */
+
 .hero {
   text-align: center;
   padding: 80px 20px 60px;
@@ -32,6 +51,7 @@ body {
 
 .logo {
   width: 320px;
+  max-width: 85vw;
   border-radius: 40px;
   box-shadow: 0 30px 80px rgba(0,0,0,0.5);
   margin-bottom: 35px;
@@ -54,6 +74,10 @@ h1 {
   margin-bottom: 30px;
 }
 
+/* =========================================================
+   GOOGLE PLAY BUTTON
+========================================================== */
+
 .cta {
   display: inline-block;
   border-radius: 18px;
@@ -75,6 +99,10 @@ h1 {
   transform: translateY(-3px) scale(1.03);
   box-shadow: 0 22px 55px rgba(0,0,0,0.4);
 }
+
+/* =========================================================
+   CAROUSEL
+========================================================== */
 
 .carousel-section {
   max-width: 1000px;
@@ -105,6 +133,10 @@ h1 {
   display: block;
 }
 
+/* =========================================================
+   YOUTUBE TUTORIAL
+========================================================== */
+
 .youtube-slide {
   display: block;
   position: relative;
@@ -133,6 +165,10 @@ h1 {
   font-weight: bold;
   box-shadow: 0 14px 40px rgba(0,0,0,0.45);
 }
+
+/* =========================================================
+   CAROUSEL NAVIGATION
+========================================================== */
 
 .carousel-btn {
   position: absolute;
@@ -195,6 +231,10 @@ h1 {
   background: white;
 }
 
+/* =========================================================
+   CONTENT SECTIONS
+========================================================== */
+
 .section {
   max-width: 800px;
   margin: auto;
@@ -208,6 +248,7 @@ h1 {
 
 .bullets {
   margin-top: 20px;
+  padding-left: 20px;
 }
 
 .bullets li {
@@ -229,6 +270,14 @@ h1 {
   box-shadow: 0 20px 50px rgba(0,0,0,0.35);
 }
 
+.card h2 {
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================== */
+
 footer {
   text-align: center;
   padding: 60px 0;
@@ -238,6 +287,10 @@ footer {
   border-top: 1px solid rgba(255,255,255,0.1);
   overflow: hidden;
 }
+
+/* =========================================================
+   SOCIAL MEDIA BUTTONS
+========================================================== */
 
 .socials {
   width: 100%;
@@ -306,14 +359,19 @@ footer {
   object-fit: cover;
 }
 
+/* =========================================================
+   FOOTER NAVIGATION LINKS
+========================================================== */
+
 .footer-links {
   margin-top: 10px;
   padding: 0 20px;
 }
 
 .footer-links a {
+  display: inline-block;
   color: white;
-  margin: 0 12px;
+  margin: 6px 12px;
   text-decoration: none;
   opacity: 0.7;
   transition: 0.2s;
@@ -324,13 +382,46 @@ footer {
   text-decoration: underline;
 }
 
+.footer-copyright {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   DESKTOP RESPONSIVE LAYOUT
+========================================================== */
+
 @media (min-width: 900px) {
   .socials {
     justify-content: center;
   }
 }
 
+/* =========================================================
+   MOBILE RESPONSIVE LAYOUT
+========================================================== */
+
 @media (max-width: 600px) {
+
   .hero {
     padding: 55px 14px 45px;
   }
@@ -374,26 +465,67 @@ footer {
     width: 54px;
     height: 54px;
   }
+
+  .card {
+    padding: 24px;
+  }
+
+  .cta img {
+    height: auto;
+  }
+
 }
+
 </style>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CK0WQYM1DF"></script>
+<!-- =========================================================
+     GOOGLE ANALYTICS
+========================================================== -->
+
+<script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-CK0WQYM1DF">
+</script>
+
 <script>
+
 window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
+
+function gtag() {
+  dataLayer.push(arguments);
+}
+
 gtag("js", new Date());
+
 gtag("config", "G-CK0WQYM1DF");
+
 </script>
 
 </head>
 
 <body>
 
-<section class="hero">
-  <img class="logo" src="https://play-lh.googleusercontent.com/1TO53OEq3vDyIDnZgkrvsseC52YrZWo2XXfnqVFxD8yUh0d1HjAA8kUf8FS-iNljsIvM" alt="TapTap Music Player logo">
+<!-- =========================================================
+     HERO SECTION
+========================================================== -->
 
-  <h1>TapTap Music Player Controller</h1>
-  <p class="subtitle">Control your music instantly with your side key</p>
+<section class="hero">
+
+  <img
+    class="logo"
+    src="https://taptapcontroller.github.io/app/weblogoapp.png"
+    alt="TapTap Audio Lockscreen Controller logo"
+  >
+
+  <h1>TapTap Audio Lockscreen Controller</h1>
+
+  <p class="subtitle">
+    Control your audio instantly from the lock screen
+  </p>
+
+  <!-- =====================================================
+       GOOGLE PLAY DOWNLOAD BUTTON
+  ====================================================== -->
 
   <a
     class="cta tracked-link"
@@ -401,276 +533,1034 @@ gtag("config", "G-CK0WQYM1DF");
     data-event-name="google_play_click"
     data-category="engagement"
     data-label="Download on Google Play"
-    aria-label="Download TapTap Music Player on Google Play"
+    aria-label="Download TapTap Audio Lockscreen Controller on Google Play"
   >
+
     <img
       src="https://images.squarespace-cdn.com/content/v1/67769ecb56bc6464582ed64b/80a91dbc-2300-4e19-bafd-8b6d56efe47f/Google+Play.png"
       alt="Get it on Google Play"
     >
+
   </a>
 
+  <!-- =====================================================
+       IMAGE AND VIDEO CAROUSEL
+  ====================================================== -->
+
   <div class="carousel-section">
-    <div class="carousel" aria-label="TapTap Music Player slideshow carousel">
-      <button class="carousel-btn prev" type="button" aria-label="Previous image">&lt;</button>
+
+    <div
+      class="carousel"
+      aria-label="TapTap Audio Lockscreen Controller feature slideshow"
+    >
+
+      <button
+        class="carousel-btn prev"
+        type="button"
+        aria-label="Previous image"
+      >
+        &lt;
+      </button>
 
       <div class="carousel-track">
-        <div class="carousel-slide">
-          <img src="https://taptapmusic.itprod.net/tentaptapbannerfour33.png" alt="TapTap Music Player slideshow image one">
-        </div>
+
+        <!-- ===============================================
+             CAROUSEL IMAGE ONE
+        ================================================ -->
 
         <div class="carousel-slide">
-          <img src="https://taptapmusic.itprod.net/tentaptapbannerfour0000.png" alt="TapTap Music Player slideshow image two">
+
+          <img
+            src="https://taptapcontroller.github.io/app/tentaptapbannerfour33.png"
+            alt="TapTap Audio Lockscreen Controller lock-screen and physical-button features"
+          >
+
         </div>
 
+        <!-- ===============================================
+             CAROUSEL IMAGE TWO
+        ================================================ -->
+
         <div class="carousel-slide">
+
+          <img
+            src="https://taptapcontroller.github.io/app/tentaptapbannerfour0000.png"
+            alt="TapTap Audio Lockscreen Controller audio playback controls and customisation"
+          >
+
+        </div>
+
+        <!-- ===============================================
+             CAROUSEL YOUTUBE TUTORIAL
+        ================================================ -->
+
+        <div class="carousel-slide">
+
           <a
             href="https://www.youtube.com/watch?v=Esdrp3zewRs"
             class="tracked-link youtube-slide"
             data-event-name="youtube_tutorial_carousel_click"
             data-category="carousel"
-            data-label="TapTap Music App Tutorial"
+            data-label="TapTap Audio Controller Tutorial"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Watch TapTap Music app tutorial on YouTube"
+            aria-label="Watch the TapTap Audio Lockscreen Controller tutorial on YouTube"
           >
+
             <img
-              src="https://taptapmusic.itprod.net/TapTap_thumbnail2.png"
-              alt="TapTap Music app tutorial video"
+              src="https://taptapcontroller.github.io/app/TapTap_thumbnail2.png"
+              alt="TapTap Audio Lockscreen Controller tutorial video"
             >
-            <span class="youtube-play-overlay">
-              <span class="youtube-play-button">▶</span>
+
+            <span
+              class="youtube-play-overlay"
+              aria-hidden="true"
+            >
+
+              <span class="youtube-play-button">
+                ▶
+              </span>
+
             </span>
+
           </a>
+
         </div>
+
       </div>
 
-      <button class="carousel-btn next" type="button" aria-label="Next image">&gt;</button>
+      <button
+        class="carousel-btn next"
+        type="button"
+        aria-label="Next image"
+      >
+        &gt;
+      </button>
+
     </div>
 
-    <p class="carousel-counter"><span id="current-slide-number">1</span>/<span id="total-slide-number">3</span></p>
+    <!-- ===================================================
+         CAROUSEL COUNTER
+    ==================================================== -->
+
+    <p
+      class="carousel-counter"
+      aria-live="polite"
+    >
+
+      <span id="current-slide-number">1</span>/<span id="total-slide-number">3</span>
+
+    </p>
+
+    <!-- ===================================================
+         CAROUSEL DOTS
+    ==================================================== -->
 
     <div class="carousel-dots">
-      <button class="carousel-dot active" type="button" aria-label="Show image 1"></button>
-      <button class="carousel-dot" type="button" aria-label="Show image 2"></button>
-      <button class="carousel-dot" type="button" aria-label="Show YouTube tutorial"></button>
+
+      <button
+        class="carousel-dot active"
+        type="button"
+        aria-label="Show image 1"
+        aria-pressed="true"
+      >
+      </button>
+
+      <button
+        class="carousel-dot"
+        type="button"
+        aria-label="Show image 2"
+        aria-pressed="false"
+      >
+      </button>
+
+      <button
+        class="carousel-dot"
+        type="button"
+        aria-label="Show YouTube tutorial"
+        aria-pressed="false"
+      >
+      </button>
+
     </div>
+
   </div>
-</section>
-
-<section class="section">
-<p>Ever had your phone in your pocket, your music blasting, and you just need to control it instantly?</p>
-<p>No unlocking. No fumbling. No repeated unlocking every few seconds. No awkward taps that don’t register.</p>
-<p><strong>TapTap Music Player Controller</strong> gives you smarter physical-button music controls using your side key, volume keys, and lockscreen popup controls.</p>
-
-<div class="card">
-<h2>Why people love it</h2>
-<ul class="bullets">
-<li>Single press the side key to pause or play music instantly</li>
-<li>Hold volume up to skip to the next track</li>
-<li>Hold volume down to skip to the previous track</li>
-<li>Double press volume up to jump forwards inside the current track</li>
-<li>Double press volume down to jump backwards inside the current track</li>
-<li>Works while your phone is in your pocket</li>
-<li>No need to keep unlocking your phone</li>
-<li>More reliable than Bluetooth tap controls</li>
-<li>Great for old wired earphones and headphones without media buttons</li>
-<li>Fast, simple, and distraction-free</li>
-</ul>
-</div>
-
-<div class="card">
-<h2>Built for real life</h2>
-<ul class="bullets">
-<li>Walking, running, commuting, or working</li>
-<li>At work when you want to stay discreet</li>
-<li>Gym sessions without pulling your phone out</li>
-<li>When Bluetooth earbuds fail, misfire, or skip by mistake</li>
-<li>When you are wearing gloves and touch controls are awkward</li>
-<li>For podcasts, audiobooks, lectures, mixes, and long tracks</li>
-<li>Turn old wired earphones or headphones into smarter music controls</li>
-<li>Control music faster using physical buttons instead of tiny on-screen controls</li>
-</ul>
-</div>
-
-<div class="card">
-<h2>Why it stands out</h2>
-<p>Most music controls depend on screens, gestures, or unreliable Bluetooth taps.</p>
-<p>TapTap gives you a physical, consistent action — something your muscle memory learns instantly.</p>
-<p>It feels natural. Fast. Effortless.</p>
-<p>No need to upgrade your old wired earphones or headphones. This app replaces the physical pause/play button or bluetooth taps gestures with one click of the side and pauses or plays music instantly.</p>
-<p>Control music with side key play/pause, volume hold skip and double press jump</p>
-
-<p>That’s why users share it — it’s one of those “why doesn’t every phone have this?” apps.</p>
-<p>And honestly, it’s an absolute bargain. TapTap Music Player Controller is one of those small apps that solves a real everyday problem. TapTap Premium pricing is available through flexible monthly and yearly subscription options.</p>
-<p>If you use an Android phone such as Samsung, Pixel, Xiaomi, Oppo, Vivo, or OnePlus, and you want a quicker, easier way to control your music, TapTap Music Player Controller is well worth trying.</p>
-</div>
 
 </section>
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================== -->
+
+<main class="section">
+
+  <p>
+    Ever had your phone in your pocket while listening to
+    an audiobook, podcast, lecture, recitation or other
+    audio recording, and needed to pause or resume playback
+    instantly?
+  </p>
+
+  <p>
+    Less unlocking. Less fumbling with your screen.
+    Fewer interruptions. Easier access to the audio
+    controls you need.
+  </p>
+
+  <p>
+    <strong>TapTap Audio Lockscreen Controller</strong>
+    gives you smarter physical-button audio controls
+    using your side key, volume buttons and lock-screen
+    popup controls.
+  </p>
+
+  <p>
+    Control compatible audio applications already running
+    on your Android device without repeatedly opening
+    the original playback application.
+  </p>
+
+  <!-- =====================================================
+       CARD ONE — KEY FEATURES
+  ====================================================== -->
+
+  <div class="card">
+
+    <h2>Smarter audio controls</h2>
+
+    <ul class="bullets">
+
+      <li>
+        Single press the side key to pause or resume
+        audio playback.
+      </li>
+
+      <li>
+        Hold Volume Up to move to the next audio item.
+      </li>
+
+      <li>
+        Hold Volume Down to move to the previous audio item.
+      </li>
+
+      <li>
+        Double press Volume Up to jump forwards within
+        the current audio recording.
+      </li>
+
+      <li>
+        Double press Volume Down to jump backwards within
+        the current audio recording.
+      </li>
+
+      <li>
+        Access supported controls while your phone
+        is in your pocket.
+      </li>
+
+      <li>
+        Reduce the need to repeatedly unlock your phone.
+      </li>
+
+      <li>
+        Use physical buttons as an alternative to
+        Bluetooth touch gestures.
+      </li>
+
+      <li>
+        Great for wired earphones and headphones
+        without dedicated playback buttons.
+      </li>
+
+      <li>
+        Fast, simple and convenient everyday audio control.
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- =====================================================
+       CARD TWO — EVERYDAY USE
+  ====================================================== -->
+
+  <div class="card">
+
+    <h2>Built for everyday life</h2>
+
+    <ul class="bullets">
+
+      <li>
+        Listening to audiobooks and educational recordings.
+      </li>
+
+      <li>
+        Following podcasts, lectures and spoken-word content.
+      </li>
+
+      <li>
+        Controlling Quran recitations and other recited audio.
+      </li>
+
+      <li>
+        Walking, running, commuting or working.
+      </li>
+
+      <li>
+        Pausing audio quickly when someone needs your attention.
+      </li>
+
+      <li>
+        Exercise sessions without repeatedly taking
+        your phone out of your pocket.
+      </li>
+
+      <li>
+        When Bluetooth touch gestures are inconvenient
+        or trigger unexpected actions.
+      </li>
+
+      <li>
+        When wearing gloves makes touch-screen controls awkward.
+      </li>
+
+      <li>
+        Navigating long audio recordings with configurable
+        forwards and backwards jump controls.
+      </li>
+
+      <li>
+        Using older wired earphones or headphones
+        without dedicated media controls.
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- =====================================================
+       CARD THREE — WHY TAPTAP STANDS OUT
+  ====================================================== -->
+
+  <div class="card">
+
+    <h2>Why TapTap stands out</h2>
+
+    <p>
+      Many audio controls depend on touch screens,
+      on-screen buttons or Bluetooth gestures.
+    </p>
+
+    <p>
+      TapTap provides an alternative through familiar
+      physical-button actions that are easy to learn
+      and use throughout the day.
+    </p>
+
+    <p>
+      Simple. Convenient. Familiar.
+    </p>
+
+    <p>
+      You do not necessarily need to upgrade your
+      existing wired earphones or headphones to enjoy
+      more convenient audio controls.
+    </p>
+
+    <p>
+      TapTap allows supported side-key actions to pause
+      or resume playback, while volume-button gestures
+      can move between audio items or jump backwards
+      and forwards within a recording.
+    </p>
+
+    <p>
+      Whether you are following a long lecture, listening
+      to an audiobook or revisiting part of a recording,
+      TapTap makes supported playback controls easier
+      to access.
+    </p>
+
+    <p>
+      The application brings convenient audio control
+      features together in one customisable Android utility.
+    </p>
+
+    <p>
+      TapTap Premium is available through an annual
+      subscription on Google Play. Current pricing and
+      availability are displayed through the app and
+      Google Play.
+    </p>
+
+    <p>
+      If you use a compatible Android phone from Samsung,
+      Google Pixel, Xiaomi, Oppo, Vivo, OnePlus or another
+      manufacturer, TapTap Audio Lockscreen Controller
+      offers an alternative way to interact with your
+      existing audio playback applications.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       CARD FOUR — GENERAL-PURPOSE AUDIO CONTROLLER
+  ====================================================== -->
+
+  <div class="card">
+
+    <h2>Your audio. Your controls.</h2>
+
+    <p>
+      TapTap Audio Lockscreen Controller is a general-purpose
+      audio and media-control utility.
+    </p>
+
+    <p>
+      TapTap does not provide, host, sell, stream or distribute
+      audio recordings or audio content.
+    </p>
+
+    <p>
+      Instead, the application interacts with compatible
+      Android media sessions and audio playback applications
+      already available on your device.
+    </p>
+
+    <p>
+      You remain in control of the audio content you choose
+      to access through your installed applications.
+    </p>
+
+    <p>
+      Supported functionality may vary depending on your
+      Android version, device manufacturer, granted
+      permissions, selected settings and the audio
+      application being controlled.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       CARD FIVE — PERSONALISATION
+  ====================================================== -->
+
+  <div class="card">
+
+    <h2>Make your audio controls your own</h2>
+
+    <p>
+      Personalise TapTap to suit your device, preferences
+      and everyday audio-control needs.
+    </p>
+
+    <ul class="bullets">
+
+      <li>
+        Customisable lock-screen popup controls.
+      </li>
+
+      <li>
+        Adjustable volume-button jump duration.
+      </li>
+
+      <li>
+        Configurable side-key playback controls.
+      </li>
+
+      <li>
+        Customisable font sizes and text colours.
+      </li>
+
+      <li>
+        Wallpaper and background personalisation.
+      </li>
+
+      <li>
+        Quick access to supported playback information.
+      </li>
+
+      <li>
+        Optional read-aloud features.
+      </li>
+
+    </ul>
+
+    <p>
+      Feature availability depends on your device,
+      application version and enabled permissions.
+    </p>
+
+  </div>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+========================================================== -->
 
 <footer>
 
-<div class="socials">
-  <a href="mailto:taptapmusic21@gmail.com" class="tracked-link social-link" data-event-name="gmail_click" data-category="social_media" data-label="Gmail" aria-label="Email TapTap Music">
-    <img src="https://static.vecteezy.com/system/resources/previews/016/716/465/non_2x/gmail-icon-free-png.png" alt="Email">
-  </a>
+  <!-- =====================================================
+       SOCIAL AND CONTACT LINKS
+  ====================================================== -->
 
-  <a href="https://api.whatsapp.com/send/?phone=%2B447510528860&text&type=phone_number&app_absent=0" class="tracked-link social-link" data-event-name="whatsapp_click" data-category="social_media" data-label="WhatsApp" aria-label="TapTap Music on WhatsApp">
-    <img src="https://img.freepik.com/premium-vector/whatsapp-circle-icon_1150179-133.jpg" alt="WhatsApp">
-  </a>
+  <div class="socials">
 
-  <a href="tel:+447510528860" class="tracked-link social-link" data-event-name="phone_click" data-category="social_media" data-label="Phone" aria-label="Call TapTap Music">
-    <img src="https://icon2.cleanpng.com/20180624/yo/kisspng-door-z-business-apartment-service-contract-5b30304e7ff6e6.3479706615298847505242.jpg" alt="Phone">
-  </a>
+    <!-- EMAIL -->
 
-  <a href="https://www.youtube.com/@TaptapMusic_Player" class="tracked-link social-link" data-event-name="youtube_social_click" data-category="social_media" data-label="YouTube" aria-label="TapTap Music on YouTube">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/3840px-YouTube_social_red_circle_%282024%29.svg.png" alt="YouTube">
-  </a>
+    <a
+      href="mailto:taptapmusic21@gmail.com"
+      class="tracked-link social-link"
+      data-event-name="gmail_click"
+      data-category="social_media"
+      data-label="Gmail"
+      aria-label="Email TapTap Audio Lockscreen Controller"
+    >
 
-  <a href="https://x.com/taptap_music" class="tracked-link social-link" data-event-name="x_social_click" data-category="social_media" data-label="X" aria-label="TapTap Music on X">
-    <img src="https://img.magnific.com/premium-psd/black-brand-new-twitter-x-logo-icon-round_1129635-4.jpg" alt="X">
-  </a>
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/016/716/465/non_2x/gmail-icon-free-png.png"
+        alt="Email"
+        loading="lazy"
+      >
 
-  <a href="https://www.instagram.com/taptapmusic_player/" class="tracked-link social-link" data-event-name="instagram_social_click" data-category="social_media" data-label="Instagram" aria-label="TapTap Music on Instagram">
-    <img src="https://img.magnific.com/free-vector/instagram-logo_1199-122.jpg" alt="Instagram">
-  </a>
+    </a>
 
-  <a href="https://www.tiktok.com/@taptapmusic21" class="tracked-link social-link" data-event-name="tiktok_social_click" data-category="social_media" data-label="TikTok" aria-label="TapTap Music on TikTok">
-    <img src="https://static.vecteezy.com/system/resources/thumbnails/020/964/382/small_2x/tiktok-circle-icon-for-web-design-free-png.png" alt="TikTok">
-  </a>
+    <!-- WHATSAPP -->
 
-  <a href="https://www.facebook.com/people/Taptap-Music-Player/61589276960036/" class="tracked-link social-link" data-event-name="facebook_social_click" data-category="social_media" data-label="Facebook" aria-label="TapTap Music on Facebook">
-    <img src="https://img.freepik.com/premium-photo/facebook-logo_1080029-107.jpg?semt=ais_hybrid&w=740&q=80" alt="Facebook">
-  </a>
+    <a
+      href="https://api.whatsapp.com/send/?phone=%2B447510528860&amp;text&amp;type=phone_number&amp;app_absent=0"
+      class="tracked-link social-link"
+      data-event-name="whatsapp_click"
+      data-category="social_media"
+      data-label="WhatsApp"
+      aria-label="Contact TapTap Audio Lockscreen Controller on WhatsApp"
+    >
 
-  <a href="https://www.reddit.com/user/Maleficent-Safe1343/" class="tracked-link social-link" data-event-name="reddit_social_click" data-category="social_media" data-label="Reddit" aria-label="TapTap Music on Reddit">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS85xQU0bIXlL7sXA4jEJxFvRv64cmt97MbWw&s" alt="Reddit">
-  </a>
-</div>
+      <img
+        src="https://img.freepik.com/premium-vector/whatsapp-circle-icon_1150179-133.jpg"
+        alt="WhatsApp"
+        loading="lazy"
+      >
 
-<div class="footer-links">
-  <a href="/app/contact.html" class="tracked-link" data-event-name="contact_link_click" data-category="footer_navigation" data-label="Contact">
-    Contact
-  </a>
+    </a>
 
-  <a href="/app/terms_and_conditions.html" class="tracked-link" data-event-name="terms_and_conditions_click" data-category="footer_navigation" data-label="Terms and Conditions">
-    Terms and Conditions
-  </a>
+    <!-- PHONE -->
 
-  <a href="/app/privacypolicy.html" class="tracked-link" data-event-name="privacy_policy_click" data-category="footer_navigation" data-label="Privacy Policy">
-    Privacy Policy
-  </a>
-</div>
+    <a
+      href="tel:+447510528860"
+      class="tracked-link social-link"
+      data-event-name="phone_click"
+      data-category="social_media"
+      data-label="Phone"
+      aria-label="Call TapTap Audio Lockscreen Controller"
+    >
 
-<p style="margin-top:15px;">TapTap Music Player Controller © ITProd<br>App Version 4.7<br></p>
+      <img
+        src="https://icon2.cleanpng.com/20180624/yo/kisspng-door-z-business-apartment-service-contract-5b30304e7ff6e6.3479706615298847505242.jpg"
+        alt="Phone"
+        loading="lazy"
+      >
+
+    </a>
+
+    <!-- YOUTUBE -->
+
+    <a
+      href="https://www.youtube.com/@TaptapMusic_Player"
+      class="tracked-link social-link"
+      data-event-name="youtube_social_click"
+      data-category="social_media"
+      data-label="YouTube"
+      aria-label="TapTap Audio Lockscreen Controller on YouTube"
+    >
+
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/3840px-YouTube_social_red_circle_%282024%29.svg.png"
+        alt="YouTube"
+        loading="lazy"
+      >
+
+    </a>
+
+    <!-- X -->
+
+    <a
+      href="https://x.com/taptap_music"
+      class="tracked-link social-link"
+      data-event-name="x_social_click"
+      data-category="social_media"
+      data-label="X"
+      aria-label="TapTap Audio Lockscreen Controller on X"
+    >
+
+      <img
+        src="https://img.magnific.com/premium-psd/black-brand-new-twitter-x-logo-icon-round_1129635-4.jpg"
+        alt="X"
+        loading="lazy"
+      >
+
+    </a>
+
+    <!-- INSTAGRAM -->
+
+    <a
+      href="https://www.instagram.com/taptapmusic_player/"
+      class="tracked-link social-link"
+      data-event-name="instagram_social_click"
+      data-category="social_media"
+      data-label="Instagram"
+      aria-label="TapTap Audio Lockscreen Controller on Instagram"
+    >
+
+      <img
+        src="https://img.magnific.com/free-vector/instagram-logo_1199-122.jpg"
+        alt="Instagram"
+        loading="lazy"
+      >
+
+    </a>
+
+    <!-- TIKTOK -->
+
+    <a
+      href="https://www.tiktok.com/@taptapmusic21"
+      class="tracked-link social-link"
+      data-event-name="tiktok_social_click"
+      data-category="social_media"
+      data-label="TikTok"
+      aria-label="TapTap Audio Lockscreen Controller on TikTok"
+    >
+
+      <img
+        src="https://static.vecteezy.com/system/resources/thumbnails/020/964/382/small_2x/tiktok-circle-icon-for-web-design-free-png.png"
+        alt="TikTok"
+        loading="lazy"
+      >
+
+    </a>
+
+    <!-- FACEBOOK -->
+
+    <a
+      href="https://www.facebook.com/people/Taptap-Music-Player/61589276960036/"
+      class="tracked-link social-link"
+      data-event-name="facebook_social_click"
+      data-category="social_media"
+      data-label="Facebook"
+      aria-label="TapTap Audio Lockscreen Controller on Facebook"
+    >
+
+      <img
+        src="https://img.freepik.com/premium-photo/facebook-logo_1080029-107.jpg?semt=ais_hybrid&amp;w=740&amp;q=80"
+        alt="Facebook"
+        loading="lazy"
+      >
+
+    </a>
+
+    <!-- REDDIT -->
+
+    <a
+      href="https://www.reddit.com/user/Maleficent-Safe1343/"
+      class="tracked-link social-link"
+      data-event-name="reddit_social_click"
+      data-category="social_media"
+      data-label="Reddit"
+      aria-label="TapTap Audio Lockscreen Controller on Reddit"
+    >
+
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS85xQU0bIXlL7sXA4jEJxFvRv64cmt97MbWw&amp;s"
+        alt="Reddit"
+        loading="lazy"
+      >
+
+    </a>
+
+  </div>
+
+  <!-- =====================================================
+       FOOTER NAVIGATION
+  ====================================================== -->
+
+  <nav
+    class="footer-links"
+    aria-label="Footer navigation"
+  >
+
+    <a
+      href="https://taptapcontroller.github.io/app/"
+      class="tracked-link"
+      data-event-name="home_link_click"
+      data-category="footer_navigation"
+      data-label="Home"
+      aria-current="page"
+    >
+      Home
+    </a>
+
+    <a
+      href="https://taptapcontroller.github.io/app/contact.html"
+      class="tracked-link"
+      data-event-name="contact_link_click"
+      data-category="footer_navigation"
+      data-label="Contact"
+    >
+      Contact
+    </a>
+
+    <a
+      href="https://taptapcontroller.github.io/app/terms_and_conditions.html"
+      class="tracked-link"
+      data-event-name="terms_and_conditions_click"
+      data-category="footer_navigation"
+      data-label="Terms and Conditions"
+    >
+      Terms and Conditions
+    </a>
+
+    <a
+      href="https://taptapcontroller.github.io/app/privacypolicy.html"
+      class="tracked-link"
+      data-event-name="privacy_policy_click"
+      data-category="footer_navigation"
+      data-label="Privacy Policy"
+    >
+      Privacy Policy
+    </a>
+
+  </nav>
+
+  <!-- =====================================================
+       COPYRIGHT AND APP VERSION
+  ====================================================== -->
+
+  <p class="footer-copyright">
+
+    TapTap Audio Lockscreen Controller<br>
+
+    &copy; 2026 ITProd. All rights reserved.<br>
+
+    App Version 4.7
+
+  </p>
 
 </footer>
 
+<!-- =========================================================
+     CAROUSEL AND ANALYTICS JAVASCRIPT
+========================================================== -->
+
 <script>
+
 document.addEventListener("DOMContentLoaded", function () {
+
   var currentSlide = 0;
+
   var track = document.querySelector(".carousel-track");
+
   var slides = document.querySelectorAll(".carousel-slide");
+
   var prevButton = document.querySelector(".carousel-btn.prev");
+
   var nextButton = document.querySelector(".carousel-btn.next");
+
   var dots = document.querySelectorAll(".carousel-dot");
-  var currentSlideNumber = document.getElementById("current-slide-number");
-  var totalSlideNumber = document.getElementById("total-slide-number");
+
+  var currentSlideNumber =
+    document.getElementById("current-slide-number");
+
+  var totalSlideNumber =
+    document.getElementById("total-slide-number");
+
+
+  /* =======================================================
+     UPDATE TOTAL NUMBER OF SLIDES
+  ======================================================== */
 
   if (totalSlideNumber) {
+
     totalSlideNumber.textContent = slides.length;
+
   }
+
+
+  /* =======================================================
+     GOOGLE ANALYTICS EVENT HELPER
+  ======================================================== */
 
   function sendAnalyticsEvent(eventName, category, label) {
+
     if (typeof gtag === "function") {
+
       gtag("event", eventName, {
+
         send_to: "G-CK0WQYM1DF",
+
         event_category: category,
-        event_label: label
+
+        event_label: label,
+
+        transport_type: "beacon"
+
       });
+
     }
+
   }
+
+
+  /* =======================================================
+     DISPLAY CAROUSEL SLIDE
+  ======================================================== */
 
   function showSlide(index) {
-    if (index < 0) {
-      currentSlide = slides.length - 1;
-    } else if (index >= slides.length) {
-      currentSlide = 0;
-    } else {
-      currentSlide = index;
+
+    if (!track || slides.length === 0) {
+
+      return;
+
     }
 
-    track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
-    currentSlideNumber.textContent = currentSlide + 1;
+    if (index < 0) {
+
+      currentSlide = slides.length - 1;
+
+    } else if (index >= slides.length) {
+
+      currentSlide = 0;
+
+    } else {
+
+      currentSlide = index;
+
+    }
+
+
+    track.style.transform =
+      "translateX(-" + (currentSlide * 100) + "%)";
+
+
+    if (currentSlideNumber) {
+
+      currentSlideNumber.textContent = currentSlide + 1;
+
+    }
+
 
     dots.forEach(function (dot, dotIndex) {
-      dot.classList.toggle("active", dotIndex === currentSlide);
+
+      var isActive = dotIndex === currentSlide;
+
+      dot.classList.toggle("active", isActive);
+
+      dot.setAttribute(
+        "aria-pressed",
+        isActive ? "true" : "false"
+      );
+
     });
+
   }
 
-  prevButton.addEventListener("click", function () {
-    sendAnalyticsEvent("backward_click_carousel", "carousel", "Backward carousel arrow");
-    showSlide(currentSlide - 1);
-  });
 
-  nextButton.addEventListener("click", function () {
-    sendAnalyticsEvent("forward_click_carousel", "carousel", "Forward carousel arrow");
-    showSlide(currentSlide + 1);
-  });
+  /* =======================================================
+     PREVIOUS CAROUSEL BUTTON
+  ======================================================== */
+
+  if (prevButton) {
+
+    prevButton.addEventListener("click", function () {
+
+      sendAnalyticsEvent(
+
+        "backward_click_carousel",
+
+        "carousel",
+
+        "Backward carousel arrow"
+
+      );
+
+      showSlide(currentSlide - 1);
+
+    });
+
+  }
+
+
+  /* =======================================================
+     NEXT CAROUSEL BUTTON
+  ======================================================== */
+
+  if (nextButton) {
+
+    nextButton.addEventListener("click", function () {
+
+      sendAnalyticsEvent(
+
+        "forward_click_carousel",
+
+        "carousel",
+
+        "Forward carousel arrow"
+
+      );
+
+      showSlide(currentSlide + 1);
+
+    });
+
+  }
+
+
+  /* =======================================================
+     CAROUSEL DOT BUTTONS
+  ======================================================== */
 
   dots.forEach(function (dot, dotIndex) {
+
     dot.addEventListener("click", function () {
+
       if (dotIndex === 0) {
-        sendAnalyticsEvent("circle_dot_one", "carousel", "Carousel dot one");
+
+        sendAnalyticsEvent(
+
+          "circle_dot_one",
+
+          "carousel",
+
+          "Carousel dot one"
+
+        );
+
       } else if (dotIndex === 1) {
-        sendAnalyticsEvent("circle_dot_two", "carousel", "Carousel dot two");
+
+        sendAnalyticsEvent(
+
+          "circle_dot_two",
+
+          "carousel",
+
+          "Carousel dot two"
+
+        );
+
       } else if (dotIndex === 2) {
-        sendAnalyticsEvent("circle_dot_youtube_tutorial", "carousel", "Carousel YouTube tutorial dot");
+
+        sendAnalyticsEvent(
+
+          "circle_dot_youtube_tutorial",
+
+          "carousel",
+
+          "Carousel YouTube tutorial dot"
+
+        );
+
       }
 
       showSlide(dotIndex);
+
     });
+
   });
 
-  var trackedLinks = document.querySelectorAll(".tracked-link");
+
+  /* =======================================================
+     TRACKED LINKS
+
+     Native browser navigation is retained so links work
+     even if Google Analytics is blocked or unavailable.
+
+     This also prevents duplicate YouTube tabs caused by
+     both event_callback and setTimeout opening the link.
+  ======================================================== */
+
+  var trackedLinks =
+    document.querySelectorAll(".tracked-link");
+
 
   trackedLinks.forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
+
+    link.addEventListener("click", function () {
+
+      var eventName =
+        link.getAttribute("data-event-name");
+
+      var eventCategory =
+        link.getAttribute("data-category");
+
+      var eventLabel =
+        link.getAttribute("data-label");
 
       var linkUrl = link.href;
-      var eventName = link.getAttribute("data-event-name");
-      var eventCategory = link.getAttribute("data-category");
-      var eventLabel = link.getAttribute("data-label");
-      var openInNewTab = link.getAttribute("target") === "_blank";
 
-      var goToLink = function () {
-        if (openInNewTab) {
-          window.open(linkUrl, "_blank", "noopener,noreferrer");
-        } else {
-          window.location.href = linkUrl;
-        }
-      };
 
-      if (typeof gtag === "function") {
-        gtag("event", eventName, {
+      if (
+        typeof gtag === "function" &&
+        eventName
+      ) {
+
+        var eventParameters = {
+
           send_to: "G-CK0WQYM1DF",
-          event_category: eventCategory,
-          event_label: eventLabel,
-          link_text: eventLabel,
-          link_url: linkUrl,
-          transport_type: "beacon",
-          event_callback: goToLink
-        });
 
-        setTimeout(goToLink, 800);
-      } else {
-        goToLink();
+          event_category: eventCategory,
+
+          event_label: eventLabel,
+
+          link_text: eventLabel,
+
+          transport_type: "beacon"
+
+        };
+
+
+        /*
+         Avoid sending email addresses, telephone numbers
+         or WhatsApp contact URLs as analytics parameters.
+        */
+
+        if (
+
+          /^https?:\/\//i.test(linkUrl) &&
+
+          !/whatsapp\.com/i.test(link.hostname)
+
+        ) {
+
+          eventParameters.link_url = linkUrl;
+
+        }
+
+
+        gtag(
+
+          "event",
+
+          eventName,
+
+          eventParameters
+
+        );
+
       }
+
     });
+
   });
 
+
+  /* =======================================================
+     INITIALISE CAROUSEL
+  ======================================================== */
+
   showSlide(0);
+
 });
+
 </script>
 
 </body>
